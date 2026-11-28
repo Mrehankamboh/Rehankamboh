@@ -478,6 +478,18 @@ body.is-ready .nav {
   transform: translateY(-1px);
 }
 
+.nav__actions .btn--primary,
+.nav__mobile > .btn--primary {
+  background: #f3f1ec;
+  color: #111111;
+}
+
+.nav__actions .btn--primary:hover,
+.nav__mobile > .btn--primary:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
 .btn--ghost {
   border: 1px solid var(--line-strong);
   color: var(--ink);
@@ -3025,6 +3037,18 @@ html[data-theme="light"] .theme-toggle {
   background: #fff;
   color: #1a1714;
   box-shadow: rgb(225, 227, 233) 0 0 0 1px;
+}
+
+html[data-theme="light"] .nav__actions .btn--primary,
+html[data-theme="light"] .nav__mobile > .btn--primary {
+  background: #1a1714;
+  color: #f3f1ec;
+}
+
+html[data-theme="light"] .nav__actions .btn--primary:hover,
+html[data-theme="light"] .nav__mobile > .btn--primary:hover {
+  background: #2c2824;
+  color: #f3f1ec;
 }
 
 html[data-theme="light"] .tools-section {

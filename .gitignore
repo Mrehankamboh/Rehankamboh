@@ -7,3 +7,6 @@ _qa-*.cjs
 node_modules/
 .vscode/
 .idea/
+
+.vercel
+.env*
