@@ -478,6 +478,16 @@ body.is-ready .nav {
   transform: translateY(-1px);
 }
 
+.contact-band .btn--primary {
+  background: #f3f1ec;
+  color: #111111;
+}
+
+.contact-band .btn--primary:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
 .nav__actions .btn--primary,
 .nav__mobile > .btn--primary {
   background: #f3f1ec;
@@ -2206,9 +2216,9 @@ main {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #f3f1ec;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 8px rgba(212, 255, 79, 0.12);
+  box-shadow: 0 0 0 8px rgba(243, 241, 236, 0.14);
   animation: footer-dot-pulse 2.4s ease-in-out infinite;
 }
 
@@ -2221,10 +2231,20 @@ main {
 @keyframes footer-dot-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 6px rgba(212, 255, 79, 0.1);
+    box-shadow: 0 0 0 6px rgba(243, 241, 236, 0.12);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(212, 255, 79, 0.06);
+    box-shadow: 0 0 0 12px rgba(243, 241, 236, 0.06);
+  }
+}
+
+@keyframes footer-dot-pulse-light {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(26, 23, 20, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(26, 23, 20, 0.04);
   }
 }
 
@@ -3049,6 +3069,22 @@ html[data-theme="light"] .nav__actions .btn--primary:hover,
 html[data-theme="light"] .nav__mobile > .btn--primary:hover {
   background: #2c2824;
   color: #f3f1ec;
+}
+
+html[data-theme="light"] .contact-band .btn--primary {
+  background: #1a1714;
+  color: #f3f1ec;
+}
+
+html[data-theme="light"] .contact-band .btn--primary:hover {
+  background: #2c2824;
+  color: #f3f1ec;
+}
+
+html[data-theme="light"] .footer-ring__dot {
+  background: #1a1714;
+  box-shadow: 0 0 0 8px rgba(26, 23, 20, 0.08);
+  animation-name: footer-dot-pulse-light;
 }
 
 html[data-theme="light"] .tools-section {
