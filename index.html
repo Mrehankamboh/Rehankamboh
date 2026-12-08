@@ -9,7 +9,7 @@
       content="Muhammad Rehan Kamboh builds websites, frontend and backend. Layout, type, and motion that match."
     />
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
-    <script>(function(){try{var t=localStorage.getItem("vera-theme");if(localStorage.getItem("vera-theme-default")!=="light"){t="light";localStorage.setItem("vera-theme","light");localStorage.setItem("vera-theme-default","light");}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script><link rel="stylesheet" href="css/styles.css?v=pin30" />
+    <script>(function(){try{var t=localStorage.getItem("vera-theme");if(localStorage.getItem("vera-theme-default")!=="light"){t="light";localStorage.setItem("vera-theme","light");localStorage.setItem("vera-theme-default","light");}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script><link rel="stylesheet" href="css/styles.css?v=pin31" />
   </head>
   <body class="is-loading">
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -30,7 +30,7 @@
         <nav class="nav__links" aria-label="Primary">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
-          <a href="#faq">FAQ</a>
+          <a href="#services">Services</a>
           <a href="about.html">About</a>
         </nav>
         <div class="nav__actions">
@@ -46,7 +46,7 @@
     <div class="nav__mobile">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#faq">FAQ</a>
+      <a href="#services">Services</a>
       <a href="about.html">About</a>
       <a class="btn btn--primary" href="contact.html">Contact</a>
     </div>
@@ -622,81 +622,49 @@
       </main>
 
     <div class="footer-reveal">
-      <section class="section section--tight faq-section site-pin" id="faq">
-        <div class="container faq-layout">
-          <div class="faq-layout__intro reveal">
-            <span class="section__label">FAQ</span>
-            <h2 class="section__title">Questions, answered</h2>
-            <p class="section__lead">A few answers about the work.</p>
+      <section class="section services site-pin" id="services">
+        <div class="container">
+          <div class="section__head services__head reveal">
+            <div>
+              <span class="section__label">Services</span>
+              <h2 class="section__title">The work, taken apart.</h2>
+            </div>
+            <p class="section__lead">From the page people see to the system that keeps it running.</p>
           </div>
-          <div class="faq">
-            <div class="faq__item reveal is-open">
-              <button class="faq__q" type="button" aria-expanded="true">
-                What do you build?
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq__a">
-                <div class="faq__a-inner">
-                  <p>I build websites, frontend and backend. BudMix is my Windows app. Fundora is a full prop-trading product stack.</p>
-                </div>
+          <ol class="services__board reveal">
+            <li class="svc">
+              <span class="svc__num">01</span>
+              <div class="svc__body">
+                <h3>Marketing sites</h3>
+                <p>A published page where hierarchy, spacing, and type are settled before any motion is added.</p>
               </div>
-            </div>
-            <div class="faq__item reveal">
-              <button class="faq__q" type="button" aria-expanded="false">
-                What is BudMix?
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq__a">
-                <div class="faq__a-inner">
-                  <p>A laptop and a phone, in one pair of Bluetooth earbuds. Nothing is installed on the phone.</p>
-                </div>
+              <p class="svc__meta">Layout · Type · Motion</p>
+            </li>
+            <li class="svc">
+              <span class="svc__num">02</span>
+              <div class="svc__body">
+                <h3>Product interfaces</h3>
+                <p>Screens in React, Next.js, and TypeScript that people use, checked on desktop and on a phone.</p>
               </div>
-            </div>
-            <div class="faq__item reveal">
-              <button class="faq__q" type="button" aria-expanded="false">
-                What do you use?
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq__a">
-                <div class="faq__a-inner">
-                  <p>React, Next.js, NestJS, and Rust — plus Node, Neon/Postgres, TypeScript, and Vercel for shipping.</p>
-                </div>
+              <p class="svc__meta">React · Next.js</p>
+            </li>
+            <li class="svc">
+              <span class="svc__num">03</span>
+              <div class="svc__body">
+                <h3>Backend systems</h3>
+                <p>Accounts, stored data, and the requests between them — NestJS and Node.js, with PostgreSQL on Neon.</p>
               </div>
-            </div>
-            <div class="faq__item reveal">
-              <button class="faq__q" type="button" aria-expanded="false">
-                Where does the work go?
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq__a">
-                <div class="faq__a-inner">
-                  <p>The code stays on GitHub under Mrehankamboh, and the sites go on Vercel.</p>
-                </div>
+              <p class="svc__meta">NestJS · Node · Neon</p>
+            </li>
+            <li class="svc">
+              <span class="svc__num">04</span>
+              <div class="svc__body">
+                <h3>Launch</h3>
+                <p>Clear milestones, the source on GitHub, and a site that is live on Vercel when the work is finished.</p>
               </div>
-            </div>
-            <div class="faq__item reveal">
-              <button class="faq__q" type="button" aria-expanded="false">
-                How can you be reached?
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq__a">
-                <div class="faq__a-inner">
-                  <p>Email, WhatsApp, LinkedIn, and GitHub. Phone / WhatsApp: +92 328 0865468.</p>
-                </div>
-              </div>
-            </div>
-            <div class="faq__item reveal">
-              <button class="faq__q" type="button" aria-expanded="false">
-                How does BudMix connect a phone?
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq__a">
-                <div class="faq__a-inner">
-                  <p>The earbuds stay on the laptop. The phone joins by Wi-Fi Cast or Bluetooth, and Windows mixes the two. Nothing is installed on the phone.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+              <p class="svc__meta">GitHub · Vercel</p>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -757,7 +725,7 @@
               <a class="footer-link" href="index.html"><span>Home</span><span class="footer-link__fill" aria-hidden="true">Home</span></a>
               <a class="footer-link" href="work.html"><span>Work</span><span class="footer-link__fill" aria-hidden="true">Work</span></a>
               <a class="footer-link" href="#experience"><span>Experience</span><span class="footer-link__fill" aria-hidden="true">Experience</span></a>
-              <a class="footer-link" href="#faq"><span>FAQ</span><span class="footer-link__fill" aria-hidden="true">FAQ</span></a>
+              <a class="footer-link" href="#services"><span>Services</span><span class="footer-link__fill" aria-hidden="true">Services</span></a>
               <a class="footer-link" href="about.html"><span>About</span><span class="footer-link__fill" aria-hidden="true">About</span></a>
             </div>
             <div class="footer-nav__col">
@@ -806,6 +774,6 @@
     </div>
     </div>
 
-    <script src="js/main.js?v=pin23"></script>
+    <script src="js/main.js?v=pin24"></script>
   </body>
 </html>

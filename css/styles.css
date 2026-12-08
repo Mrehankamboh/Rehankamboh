@@ -2014,121 +2014,116 @@ main {
   gap: 10px;
 }
 
-/* —— FAQ —— */
-.faq-section {
-  border-top: 1px solid var(--line);
-}
-
-.faq-section.site-pin {
-  border-top: none;
+/* —— Services —— */
+.services.site-pin {
   justify-content: center;
+  padding: clamp(88px, 12vh, 120px) 0;
 }
 
-.faq-layout {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 48px;
-  align-items: start;
+.services__head {
+  margin-bottom: 28px;
 }
 
-.faq-layout__intro .section__title {
-  max-width: 10ch;
+.services__head .section__title {
+  max-width: 12ch;
 }
 
-.faq-layout__intro .section__lead {
+.services__head .section__lead {
   margin-bottom: 0;
 }
 
-.faq {
-  max-width: none;
-}
-
-.faq__item {
-  border-top: 1px solid var(--line);
-}
-
-.faq__item:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.faq__q {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 4px;
-  text-align: left;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.0625rem;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  transition: color 0.25s ease;
-}
-
-.faq__q:hover {
-  color: var(--accent);
-}
-
-.faq__icon {
-  position: relative;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
+.services__board {
+  list-style: none;
   border: 1px solid var(--line-strong);
-  flex-shrink: 0;
-  transition: transform 0.35s var(--ease), background 0.3s ease, border-color 0.3s ease;
-}
-
-.faq__icon::before,
-.faq__icon::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background: var(--ink);
-  transform: translate(-50%, -50%);
-}
-
-.faq__icon::before {
-  width: 12px;
-  height: 1.5px;
-}
-
-.faq__icon::after {
-  width: 1.5px;
-  height: 12px;
-}
-
-.faq__item.is-open .faq__icon {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  transform: rotate(90deg);
-}
-
-.faq__item.is-open .faq__icon::after {
-  opacity: 0;
-}
-
-.faq__a {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s var(--ease);
-}
-
-.faq__item.is-open .faq__a {
-  grid-template-rows: 1fr;
-}
-
-.faq__a-inner {
+  border-radius: 22px;
+  background: #141416;
   overflow: hidden;
 }
 
-.faq__a-inner p {
-  padding: 0 4px 22px;
-  color: var(--muted);
+.svc {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 18px 28px;
+  align-items: center;
+  padding: 26px 32px;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.svc:first-child {
+  border-top: 0;
+}
+
+.svc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f3f1ec;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease);
+  z-index: 0;
+}
+
+.svc > * {
+  position: relative;
+  z-index: 1;
+}
+
+.svc__num {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--ink);
+  transition: color 0.35s ease;
+}
+
+.svc__body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  transition: color 0.35s ease;
+}
+
+.svc__body p {
+  margin-top: 6px;
   max-width: 58ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  transition: color 0.35s ease;
+}
+
+.svc__meta {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+  white-space: nowrap;
+  transition: color 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .svc:hover::before {
+    transform: scaleX(1);
+  }
+
+  .svc:hover .svc__num,
+  .svc:hover .svc__body h3,
+  .svc:hover .svc__meta {
+    color: #111111;
+  }
+
+  .svc:hover .svc__body p {
+    color: #3c3832;
+  }
 }
 
 /* —— Footer (Platform-style shell + motion) —— */
@@ -2756,9 +2751,16 @@ main {
     grid-template-columns: 1fr;
   }
 
-  .faq-layout {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .svc {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 22px 18px;
+  }
+
+  .svc__meta {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
   }
 
   .work-list .work-item:nth-child(even) .work-item__copy,
@@ -3191,13 +3193,32 @@ html[data-theme="light"] .case-steps span,
 html[data-theme="light"] .next-project a:hover,
 html[data-theme="light"] .exp-card__num,
 html[data-theme="light"] .exp-card__go,
-html[data-theme="light"] .faq__q:hover,
 html[data-theme="light"] .icon-btn:hover,
 html[data-theme="light"] .theme-toggle:hover,
 html[data-theme="light"] .footer-social a:hover,
 html[data-theme="light"] .footer-top:hover,
 html[data-theme="light"] .footer__links a:hover {
   color: #4a5a0e;
+}
+
+html[data-theme="light"] .services__board {
+  background: #ffffff;
+}
+
+html[data-theme="light"] .svc::before {
+  background: #1a1714;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .svc:hover .svc__num,
+  html[data-theme="light"] .svc:hover .svc__body h3,
+  html[data-theme="light"] .svc:hover .svc__meta {
+    color: #f3f1ec;
+  }
+
+  html[data-theme="light"] .svc:hover .svc__body p {
+    color: #c8c5bc;
+  }
 }
 
 html[data-theme="light"] .contact-band__mail,

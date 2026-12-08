@@ -175,22 +175,6 @@
     });
   }
 
-  document.querySelectorAll(".faq__item").forEach((item) => {
-    const btn = item.querySelector(".faq__q");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const open = item.classList.contains("is-open");
-      item.parentElement.querySelectorAll(".faq__item.is-open").forEach((other) => {
-        if (other !== item) {
-          other.classList.remove("is-open");
-          other.querySelector(".faq__q")?.setAttribute("aria-expanded", "false");
-        }
-      });
-      item.classList.toggle("is-open", !open);
-      btn.setAttribute("aria-expanded", String(!open));
-    });
-  });
-
   document.querySelectorAll("[data-year]").forEach((year) => {
     year.textContent = String(new Date().getFullYear());
   });
