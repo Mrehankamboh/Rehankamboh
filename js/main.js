@@ -64,6 +64,50 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  let lenis = null;
+  const startLenis = () => {
+    if (reduceMotion || typeof Lenis === "undefined" || lenis) return;
+    const root = document.documentElement;
+    root.classList.add("lenis", "lenis-smooth");
+    lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
+      infinite: false,
+      autoResize: true,
+    });
+    lenis.on("scroll", onScroll);
+    const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute("href");
+      if (!id || id === "#") return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -80, duration: 1.4 });
+    });
+    window.addEventListener("load", () => lenis.resize());
+  };
+  if (!reduceMotion) {
+    if (typeof Lenis !== "undefined") startLenis();
+    else {
+      const lenisScript = document.createElement("script");
+      lenisScript.src = "https://unpkg.com/lenis@1.1.18/dist/lenis.min.js";
+      lenisScript.onload = startLenis;
+      document.head.appendChild(lenisScript);
+    }
+  }
+
   const toggle = document.querySelector(".nav__toggle");
   const mobile = document.querySelector(".nav__mobile");
   if (toggle && mobile) {
@@ -72,15 +116,56 @@
       toggle.setAttribute("aria-expanded", String(!open));
       mobile.classList.toggle("is-open", !open);
       body.style.overflow = open ? "" : "hidden";
+      if (lenis) {
+        if (open) lenis.start();
+        else lenis.stop();
+      }
     });
     mobile.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         toggle.setAttribute("aria-expanded", "false");
         mobile.classList.remove("is-open");
         body.style.overflow = "";
+        if (lenis) lenis.start();
       });
     });
   }
+
+  const addRoll = (el) => {
+    if (el.querySelector(":scope > .roll")) return;
+    const label = [...el.childNodes]
+      .filter((node) => node.nodeType === 3)
+      .map((node) => node.textContent)
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!label) return;
+    const roll = document.createElement("span");
+    roll.className = "roll";
+    const inner = document.createElement("span");
+    inner.dataset.text = label;
+    inner.textContent = label;
+    roll.appendChild(inner);
+    [...el.childNodes].forEach((node) => {
+      if (node.nodeType === 3) node.remove();
+    });
+    el.insertBefore(roll, el.firstChild);
+  };
+
+  document.querySelectorAll(".nav__links a, .nav__mobile a:not(.btn)").forEach(addRoll);
+  document.querySelectorAll(".btn").forEach((btn) => {
+    if (!btn.querySelector(":scope > .btn__ripple")) {
+      const ripple = document.createElement("span");
+      ripple.className = "btn__ripple";
+      ripple.setAttribute("aria-hidden", "true");
+      ripple.innerHTML = "<span></span>";
+      btn.prepend(ripple);
+    }
+    addRoll(btn);
+    const roll = btn.querySelector(":scope > .roll");
+    const icon = btn.querySelector(":scope > svg");
+    if (roll && icon) btn.insertBefore(roll, icon);
+  });
 
   document.querySelectorAll("[data-split]").forEach((el) => {
     if (reduceMotion) return;
@@ -116,7 +201,7 @@
         const r = btn.getBoundingClientRect();
         const x = e.clientX - r.left - r.width / 2;
         const y = e.clientY - r.top - r.height / 2;
-        btn.style.transform = `translate(${x * 0.16}px, ${y * 0.2}px)`;
+        btn.style.transform = `translate(${x * 0.16}px, ${y * 0.2}px) scaleX(1.02)`;
       });
       btn.addEventListener("pointerleave", () => {
         btn.style.transform = "";
@@ -149,16 +234,23 @@
     };
     loop();
 
-    document.querySelectorAll("a, button, .work-item, input, textarea").forEach((el) => {
-      el.addEventListener("pointerenter", () => {
-        body.classList.add("cursor-hover");
-        if (el.classList.contains("work-item") || el.closest?.(".work-item")) {
-          body.classList.add("cursor-project");
-        }
-      });
-      el.addEventListener("pointerleave", () => {
+    document.addEventListener("pointerover", (e) => {
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+      const onProject = target.closest(".work-item");
+      const onNavOrButton = target.closest(".btn, button, .nav, .nav__mobile");
+      if (onNavOrButton && !onProject) {
+        body.classList.add("cursor-dot");
         body.classList.remove("cursor-hover", "cursor-project");
-      });
+        return;
+      }
+      body.classList.remove("cursor-dot");
+      if (target.closest("a, button, .work-item, input, textarea")) {
+        body.classList.add("cursor-hover");
+        body.classList.toggle("cursor-project", !!onProject);
+      } else {
+        body.classList.remove("cursor-hover", "cursor-project");
+      }
     });
   }
 
@@ -170,7 +262,15 @@
       form.querySelectorAll("input, textarea, button").forEach((el) => {
         el.disabled = true;
       });
-      if (btn) btn.textContent = "Message sent ✓";
+      if (btn) {
+        const label = btn.querySelector(".roll > span");
+        if (label) {
+          label.textContent = "Message sent ✓";
+          label.dataset.text = "Message sent ✓";
+        } else {
+          btn.textContent = "Message sent ✓";
+        }
+      }
       form.classList.add("is-sent");
     });
   }
@@ -182,7 +282,8 @@
   document.querySelectorAll(".footer-top").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 
