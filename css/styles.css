@@ -3082,7 +3082,10 @@ html[data-theme="light"] {
   --muted: #6f6a62;
   --line: rgba(26, 23, 20, 0.1);
   --line-strong: rgba(26, 23, 20, 0.16);
-  --accent-soft: rgba(180, 200, 40, 0.22);
+  --accent: #1a1714;
+  --accent-deep: #2c2824;
+  --accent-ink: #f3f1ec;
+  --accent-soft: rgba(26, 23, 20, 0.12);
   color-scheme: light;
 }
 
@@ -3342,7 +3345,7 @@ html[data-theme="light"] body.has-cursor .cursor__dot {
 }
 
 html[data-theme="light"] body.cursor-hover .cursor {
-  background: rgba(212, 255, 79, 0.35);
+  background: rgba(26, 23, 20, 0.12);
   border-color: #1a1714;
 }
 
@@ -3367,7 +3370,7 @@ html[data-theme="light"] .theme-toggle:hover,
 html[data-theme="light"] .footer-social a:hover,
 html[data-theme="light"] .footer-top:hover,
 html[data-theme="light"] .footer__links a:hover {
-  color: #4a5a0e;
+  color: #1a1714;
 }
 
 html[data-theme="light"] .about-strip__meta span:last-child {
@@ -3391,4 +3394,49 @@ html[data-theme="light"] .contact-hero__mail {
 html[data-theme="light"] .footer-mega__name,
 html[data-theme="light"] .footer-link__fill {
   color: #f3f1ec;
+}
+
+html[data-theme="light"] .scroll-progress span {
+  box-shadow: none;
+}
+
+html[data-theme="light"] .capability-list li:hover {
+  background: rgba(26, 23, 20, 0.04);
+}
+
+html[data-theme="light"] .contact-band::before,
+html[data-theme="light"] .contact-hero__glow {
+  background: none;
+}
+
+html[data-theme="light"] .portrait {
+  background: linear-gradient(160deg, #2a2a2e, #121214);
+}
+
+html[data-theme="light"] .portrait__mark {
+  color: #f3f1ec;
+}
+
+html[data-theme="light"] .contact-form {
+  background: var(--bg-elevated);
+}
+
+html[data-theme="light"] .form.is-sent .contact-form__badge {
+  border-color: rgba(26, 23, 20, 0.22);
+}
+
+html[data-theme="light"] .footer-bento__brand {
+  background: #141416;
+}
+
+html[data-theme="light"] .footer-social a:hover,
+html[data-theme="light"] .footer-top:hover {
+  border-color: rgba(26, 23, 20, 0.22);
+  background: rgba(26, 23, 20, 0.05);
+  color: #1a1714;
+}
+
+html[data-theme="light"] [fill="#FFE38A"],
+html[data-theme="light"] [fill="#FFA53A"] {
+  fill: #1a1714;
 }
