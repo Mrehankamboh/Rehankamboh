@@ -9,7 +9,7 @@
       content="Muhammad Rehan Kamboh builds websites, frontend and backend. Layout, type, and motion that match."
     />
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
-    <script>(function(){try{var t=localStorage.getItem("vera-theme");if(localStorage.getItem("vera-theme-default")!=="light"){t="light";localStorage.setItem("vera-theme","light");localStorage.setItem("vera-theme-default","light");}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script><link rel="stylesheet" href="css/styles.css?v=pin44" />
+    <script>(function(){try{var t=localStorage.getItem("vera-theme");if(localStorage.getItem("vera-theme-default")!=="light"){t="light";localStorage.setItem("vera-theme","light");localStorage.setItem("vera-theme-default","light");}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script><link rel="stylesheet" href="css/styles.css?v=pin46" />
   </head>
   <body class="is-loading">
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -28,10 +28,10 @@
         <a class="brand" href="index.html" aria-label="Home">
           <img src="assets/logo.svg" alt="" width="28" height="28" /></a>
         <nav class="nav__links" aria-label="Primary">
+          <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#services">Services</a>
-          <a href="about.html">About</a>
         </nav>
         <div class="nav__actions">
           <a class="btn btn--ghost btn--sm" href="mailto:work.rehankamboh@gamil.com">Email</a>
@@ -44,10 +44,10 @@
     </header>
 
     <div class="nav__mobile">
+      <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#services">Services</a>
-      <a href="about.html">About</a>
       <a class="btn btn--primary" href="contact.html">Contact</a>
     </div>
 
@@ -109,7 +109,7 @@
           </header>
           <div class="about-layout">
             <figure class="about-pic reveal">
-              <img src="assets/logo.svg" alt="" width="152" height="152" />
+              <img src="assets/about.jpg?v=9" alt="Muhammad Rehan Kamboh" width="864" height="1080" />
             </figure>
             <div class="about-copy reveal reveal-delay-1">
               <h3>Hey, I’m Rehan.</h3>
@@ -528,43 +528,17 @@
               <h2 class="section__title">What I ship</h2>
             </div>
             <p class="section__lead">
-              Engineer focus: product UI, APIs, and apps that leave the laptop — not just mockups.
+              Open for work from Pakistan, remote. These are products I built and shipped.
             </p>
           </div>
           <div class="exp-grid">
-            <article class="exp-card reveal">
+            <a class="exp-card exp-card--link reveal" href="project-budmix.html">
               <div class="exp-card__top">
                 <span class="exp-card__num">01</span>
-                <span class="exp-card__tag">Craft</span>
-              </div>
-              <h3>Frontend</h3>
-              <p>Pages people use — layout, type, and response. Built so motion and spacing feel intentional.</p>
-              <ul class="exp-card__stack">
-                <li>React</li>
-                <li>Next.js</li>
-                <li>TypeScript</li>
-              </ul>
-            </article>
-            <article class="exp-card reveal reveal-delay-1">
-              <div class="exp-card__top">
-                <span class="exp-card__num">02</span>
-                <span class="exp-card__tag">API</span>
-              </div>
-              <h3>Backend</h3>
-              <p>Servers that store data and answer requests — auth, portals, and product logic on Neon.</p>
-              <ul class="exp-card__stack">
-                <li>NestJS</li>
-                <li>Node.js</li>
-                <li>Neon</li>
-              </ul>
-            </article>
-            <a class="exp-card exp-card--link reveal reveal-delay-2" href="project-budmix.html">
-              <div class="exp-card__top">
-                <span class="exp-card__num">03</span>
-                <span class="exp-card__tag">App</span>
+                <span class="exp-card__tag">Windows</span>
               </div>
               <h3>BudMix</h3>
-              <p>Laptop + phone audio in one pair of buds. Free, open source, written in Rust.</p>
+              <p>Tray app, about 1.6 MB. The buds stay on the laptop. The phone casts over Wi-Fi with no internet, or pairs once over Bluetooth. Ctrl+Alt+B. Free, no account, nothing installed on the phone.</p>
               <ul class="exp-card__stack">
                 <li>Rust</li>
                 <li>Windows</li>
@@ -572,19 +546,47 @@
               </ul>
               <span class="exp-card__go">Case study <span aria-hidden="true">→</span></span>
             </a>
-            <a class="exp-card exp-card--link reveal reveal-delay-3" href="project-fundora.html">
+            <a class="exp-card exp-card--link reveal reveal-delay-1" href="project-fundora.html">
               <div class="exp-card__top">
-                <span class="exp-card__num">04</span>
+                <span class="exp-card__num">02</span>
                 <span class="exp-card__tag">Full-stack</span>
               </div>
               <h3>Fundora</h3>
-              <p>Prop marketing, trader portal, and Neon API — auth, challenges, rewards, support.</p>
+              <p>Marketing site, trader portal, and a Node API. Email and Google sign-in, challenge checkout, rewards, and support tickets. The admin app reads the same Neon database.</p>
               <ul class="exp-card__stack">
-                <li>Next.js</li>
-                <li>NestJS</li>
+                <li>Node.js</li>
                 <li>Neon</li>
+                <li>Next.js</li>
               </ul>
               <span class="exp-card__go">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="exp-card exp-card--link reveal reveal-delay-2" href="project-myos.html">
+              <div class="exp-card__top">
+                <span class="exp-card__num">03</span>
+                <span class="exp-card__tag">Frontend</span>
+              </div>
+              <h3>MyOS</h3>
+              <p>A desktop in the browser. Windows drag, a dock sits on the edge, and Music opens an iPod. The track plays on that screen from a local file.</p>
+              <ul class="exp-card__stack">
+                <li>Next.js</li>
+                <li>React</li>
+                <li>TypeScript</li>
+              </ul>
+              <span class="exp-card__go">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="exp-card exp-card--link reveal reveal-delay-3" href="work.html">
+              <div class="exp-card__top">
+                <span class="exp-card__num">04</span>
+                <span class="exp-card__tag">Sites</span>
+              </div>
+              <h3>Selected sites</h3>
+              <p>Shinta, Nuance, Karta, Platform, and Pura. Each one is a published page: the hero, the type, and the motion, then checked on a phone.</p>
+              <ul class="exp-card__stack">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <span class="exp-card__go">All projects <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -600,7 +602,7 @@
               <span class="section__label">Services</span>
               <h2 class="section__title">The work, taken apart.</h2>
             </div>
-            <p class="section__lead">From the page people see to the system that keeps it running.</p>
+            <p class="section__lead">Four ways to hire the work. Each one ends as something you can open.</p>
           </div>
           <ol class="services__grid">
             <li class="svc svc--lead reveal">
@@ -609,7 +611,7 @@
                 <span class="svc__tag">Sites</span>
               </div>
               <h3>Marketing sites</h3>
-              <p>A published page where hierarchy, spacing, and type are settled before any motion is added. Most projects start here.</p>
+              <p>You get a live page. Hierarchy, spacing, and type are settled first. Motion comes after. It is checked on a desktop and a phone.</p>
               <ul class="svc__stack">
                 <li>Layout</li>
                 <li>Type</li>
@@ -622,7 +624,7 @@
                 <span class="svc__tag">Interfaces</span>
               </div>
               <h3>Product interfaces</h3>
-              <p>Screens in React and Next.js, checked on a desktop and a phone before they ship.</p>
+              <p>You get screens in React and Next.js that work with a mouse and on a phone, ready to click through before they ship.</p>
               <ul class="svc__stack">
                 <li>React</li>
                 <li>Next.js</li>
@@ -635,7 +637,7 @@
                 <span class="svc__tag">Systems</span>
               </div>
               <h3>Backend systems</h3>
-              <p>Accounts, stored data, and the requests between them, on NestJS and Neon.</p>
+              <p>You get sign-in, a database, and the requests between them: accounts, saved records, and support tickets on Neon.</p>
               <ul class="svc__stack">
                 <li>NestJS</li>
                 <li>Node.js</li>
@@ -648,7 +650,7 @@
                 <span class="svc__tag">Delivery</span>
               </div>
               <h3>Launch</h3>
-              <p>Source on GitHub. The live site on Vercel. Finished when it is up.</p>
+              <p>You get the repo on GitHub and the live site on Vercel. A desktop app, when that is the product, ships as an install.</p>
               <ul class="svc__stack">
                 <li>GitHub</li>
                 <li>Vercel</li>
@@ -713,10 +715,10 @@
             <div class="footer-nav__col">
               <span class="footer-nav__steps" aria-hidden="true"><i></i><i></i></span>
               <a class="footer-link" href="index.html"><span>Home</span><span class="footer-link__fill" aria-hidden="true">Home</span></a>
-              <a class="footer-link" href="work.html"><span>Work</span><span class="footer-link__fill" aria-hidden="true">Work</span></a>
+              <a class="footer-link" href="#about"><span>About</span><span class="footer-link__fill" aria-hidden="true">About</span></a>
+              <a class="footer-link" href="#work"><span>Work</span><span class="footer-link__fill" aria-hidden="true">Work</span></a>
               <a class="footer-link" href="#experience"><span>Experience</span><span class="footer-link__fill" aria-hidden="true">Experience</span></a>
               <a class="footer-link" href="#services"><span>Services</span><span class="footer-link__fill" aria-hidden="true">Services</span></a>
-              <a class="footer-link" href="about.html"><span>About</span><span class="footer-link__fill" aria-hidden="true">About</span></a>
             </div>
             <div class="footer-nav__col">
               <span class="footer-nav__steps" aria-hidden="true"><i></i><i></i></span>

@@ -17,9 +17,8 @@ Open [http://localhost:4174](http://localhost:4174).
 
 | Page | Contents |
 | ---- | -------- |
-| `index.html` | Hero, selected work, about, experience, FAQ, contact, footer |
+| `index.html` | Hero, about section, toolkit, work, experience, services, contact, footer |
 | `work.html` | Full archive (8 projects) |
-| `about.html` | Bio, stack, focus areas |
 | `contact.html` | Email, WhatsApp, LinkedIn, GitHub + demo form |
 | `project-*.html` | Case studies: BudMix, MyOS, Fundora, Shinta, Nuance, Karta, Platform, Pura |
 
