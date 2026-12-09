@@ -1232,6 +1232,108 @@ body.is-ready .nav {
 /* —— About —— */
 .about-section {
   border-top: 1px solid var(--line);
+  padding-top: clamp(72px, 10vh, 104px);
+}
+
+.about-head {
+  margin-bottom: 52px;
+}
+
+.about-head h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 6.1vw, 5.5rem);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  max-width: 12ch;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.82fr) minmax(0, 1.05fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+  padding-bottom: clamp(72px, 10vh, 104px);
+}
+
+.about-pic {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #141416;
+  display: grid;
+  place-items: center;
+}
+
+.about-pic img {
+  width: 46%;
+  height: auto;
+}
+
+.about-copy h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.about-copy p {
+  margin: 16px 0 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 1.03125rem;
+  line-height: 1.7;
+}
+
+.about-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 24px;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.about-now {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.about-now i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.35em;
+  border-radius: 50%;
+  background: #f3f1ec;
+}
+
+.about-stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.about-stat b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.375rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.about-stat small {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 .about-strip {
@@ -2880,6 +2982,7 @@ main {
   .work-item,
   .work-archive .work-item,
   .about-strip,
+  .about-layout,
   .about-grid,
   .contact-layout,
   .case-body {
@@ -3447,6 +3550,10 @@ html[data-theme="light"] .footer-news h3 {
 
 html[data-theme="light"] .footer-news > p {
   color: #5c574f;
+}
+
+html[data-theme="light"] .about-now i {
+  background: #1a1714;
 }
 
 html[data-theme="light"] body.has-cursor .cursor {
