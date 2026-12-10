@@ -174,8 +174,10 @@
     }
     addRoll(btn);
     const roll = btn.querySelector(":scope > .roll");
-    const icon = btn.querySelector(":scope > svg");
-    if (roll && icon) btn.insertBefore(roll, icon);
+    const lead = btn.querySelector(":scope > .btn__lead");
+    const trail = btn.querySelector(":scope > .btn__arr");
+    if (roll && lead) btn.insertBefore(lead, roll);
+    if (roll && trail) btn.appendChild(trail);
   });
 
   document.querySelectorAll("[data-split]").forEach((el) => {

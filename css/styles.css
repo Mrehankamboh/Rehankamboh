@@ -552,6 +552,15 @@ body.is-ready .nav {
   color: var(--roll-ink);
 }
 
+.btn .btn__lead {
+  width: 18px;
+  height: 18px;
+}
+
+.btn:hover .btn__lead {
+  transform: none;
+}
+
 .btn__ripple {
   position: absolute;
   inset: 0;
@@ -671,6 +680,13 @@ body.is-ready .nav {
 .btn--lg {
   height: 56px;
   padding: 0 28px;
+}
+
+.btn.book-pill {
+  height: 50px;
+  margin: 0 0 22px;
+  padding: 0 20px 0 18px;
+  gap: 10px;
 }
 
 .btn--sm {
