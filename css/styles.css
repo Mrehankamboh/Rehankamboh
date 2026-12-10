@@ -683,8 +683,10 @@ body.is-ready .nav {
 }
 
 .btn.book-pill {
+  display: flex;
+  width: fit-content;
   height: 50px;
-  margin: 0 0 22px;
+  margin: 0 0 8px;
   padding: 0 20px 0 18px;
   gap: 10px;
 }
@@ -1771,23 +1773,6 @@ main {
 
 .contact-hero__lead {
   margin-bottom: 22px;
-}
-
-.contact-hero__mail {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.35rem, 3.4vw, 2.25rem);
-  letter-spacing: -0.04em;
-  background: linear-gradient(90deg, var(--ink), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transition: opacity 0.3s ease;
-}
-
-.contact-hero__mail:hover {
-  opacity: 0.85;
 }
 
 .contact-main {
@@ -3753,8 +3738,7 @@ html[data-theme="light"] .about-strip__meta span:last-child::before {
   box-shadow: 0 0 0 3px rgba(26, 23, 20, 0.12);
 }
 
-html[data-theme="light"] .contact-band__mail,
-html[data-theme="light"] .contact-hero__mail {
+html[data-theme="light"] .contact-band__mail {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
