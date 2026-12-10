@@ -65,6 +65,16 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   let lenis = null;
+  window.veraScroll = {
+    pause() {
+      if (lenis) lenis.stop();
+    },
+    resume() {
+      const menuOpen = document.querySelector(".nav__toggle")?.getAttribute("aria-expanded") === "true";
+      if (menuOpen || document.documentElement.classList.contains("is-scroll-locked")) return;
+      if (lenis) lenis.start();
+    },
+  };
   const startLenis = () => {
     if (reduceMotion || typeof Lenis === "undefined" || lenis) return;
     const root = document.documentElement;
@@ -86,9 +96,10 @@
       requestAnimationFrame(raf);
     };
     requestAnimationFrame(raf);
+    if (root.classList.contains("is-scroll-locked")) lenis.stop();
     document.addEventListener("click", (e) => {
       const link = e.target.closest('a[href^="#"]');
-      if (!link) return;
+      if (!link || link.hasAttribute("data-book")) return;
       const id = link.getAttribute("href");
       if (!id || id === "#") return;
       const target = document.querySelector(id);

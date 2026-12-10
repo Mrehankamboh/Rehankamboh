@@ -178,6 +178,7 @@
   }
 
   var dlg;
+  var generation = 0;
 
   function q(sel) {
     return dlg.querySelector(sel);
@@ -279,7 +280,16 @@
     }
   }
 
+  function lockPage(on) {
+    document.documentElement.classList.toggle("is-scroll-locked", on);
+    var api = window.veraScroll;
+    if (!api) return;
+    if (on) api.pause();
+    else api.resume();
+  }
+
   function openDialog(topic) {
+    generation += 1;
     buildSlots();
     var note = q('[name="note"]');
     if (topic && !note.value) note.value = topic;
@@ -287,16 +297,23 @@
     showError("");
     paint();
     if (!dlg.open) dlg.showModal();
+    lockPage(true);
     requestAnimationFrame(function () {
       dlg.classList.add("in");
     });
   }
 
   function closeDialog() {
+    if (!dlg.open) return;
+    generation += 1;
+    var mine = generation;
     dlg.classList.remove("in");
     window.setTimeout(function () {
+      if (mine !== generation) return;
       if (dlg.open) dlg.close();
-    }, 180);
+      if (location.hash === "#book") history.replaceState(null, "", location.pathname + location.search);
+      lockPage(false);
+    }, 320);
   }
 
   function mount() {
@@ -317,7 +334,7 @@
         state.time = Number(slot.getAttribute("data-time"));
         state.stage = "form";
         paint();
-        q('[name="name"]').focus();
+        q('[name="name"]').focus({ preventScroll: true });
         return;
       }
       if (event.target.closest("[data-prev]") && state.month > 0) {
@@ -366,7 +383,10 @@
       setStage("done");
       var jump = document.createElement("a");
       jump.href = link;
+      jump.hidden = true;
+      dlg.appendChild(jump);
       jump.click();
+      jump.remove();
     });
   }
 
