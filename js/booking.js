@@ -297,6 +297,7 @@
     showError("");
     paint();
     if (!dlg.open) dlg.showModal();
+    if (window.veraCursor) window.veraCursor.lift();
     lockPage(true);
     requestAnimationFrame(function () {
       dlg.classList.add("in");

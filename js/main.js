@@ -222,8 +222,23 @@
 
   const cursor = document.querySelector(".cursor");
   const cursorDot = document.querySelector(".cursor__dot");
+  const liftCursor = () => {
+    [cursor, cursorDot].forEach((el) => {
+      if (!el || typeof el.showPopover !== "function") return;
+      if (!el.hasAttribute("popover")) el.setAttribute("popover", "manual");
+      try {
+        if (el.matches(":popover-open")) el.hidePopover();
+        el.showPopover();
+      } catch (err) {
+        /* already open or unsupported */
+      }
+    });
+  };
+  window.veraCursor = { lift: liftCursor };
+
   if (cursor && cursorDot && finePointer && !reduceMotion) {
     body.classList.add("has-cursor");
+    liftCursor();
     let x = 0;
     let y = 0;
     let cx = 0;
