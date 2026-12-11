@@ -1,5 +1,5 @@
 (function () {
-  var EMAIL = "work.rehankamboh@gamil.com";
+  var EMAIL = "work.rehankamboh@gmail.com";
   var HOST = "Asia/Karachi";
   var state = {
     byDay: new Map(),
@@ -97,6 +97,33 @@
     }
   }
 
+  function deliver(name, email, note) {
+    var when = dayTitle(state.time) + ", " + timeLabel(state.time);
+    return fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: "Call request — " + when,
+        _template: "table",
+        _captcha: "false",
+        _replyto: email,
+        Name: name,
+        Email: email,
+        Time: when + " (" + zoneName() + ")",
+        Note: note || "—"
+      })
+    })
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (data) {
+        return String(data && data.success) === "true";
+      })
+      .catch(function () {
+        return false;
+      });
+  }
+
   function mailto(name, email, note) {
     var when = dayTitle(state.time) + ", " + timeLabel(state.time);
     var body = [
@@ -165,7 +192,7 @@
       '<div class="bk-hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<p class="bk-err" data-err role="alert" hidden></p>' +
       '<button type="submit" class="btn btn--primary btn--lg bk-submit">Request this time</button>' +
-      '<p class="bk-fine">This opens an email to ' + EMAIL + " with the time filled in.</p>" +
+      '<p class="bk-fine">This sends the request to ' + EMAIL + ".</p>" +
       "</form></section>" +
       '<section class="bk-pane bk-done">' +
       '<span class="bk-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg></span>' +
@@ -378,16 +405,29 @@
       if (!q('[name="email"]').checkValidity() || !email) return showError("That email doesn’t look right.", "email");
       if (note.length > 500) return showError("Please keep the note under 500 characters.", "note");
       if (!state.time) return showError("Pick a time first.");
-      var link = mailto(name, email, note);
-      q("[data-mail]").href = link;
-      q("[data-done-when]").textContent = dayTitle(state.time) + " · " + timeLabel(state.time);
-      setStage("done");
-      var jump = document.createElement("a");
-      jump.href = link;
-      jump.hidden = true;
-      dlg.appendChild(jump);
-      jump.click();
-      jump.remove();
+      var submitBtn = q(".bk-submit");
+      if (submitBtn.disabled) return;
+      submitBtn.disabled = true;
+      deliver(name, email, note).then(function (sent) {
+        submitBtn.disabled = false;
+        var link = mailto(name, email, note);
+        var mailBtn = q("[data-mail]");
+        mailBtn.href = link;
+        mailBtn.hidden = sent;
+        q("[data-done-when]").textContent = dayTitle(state.time) + " · " + timeLabel(state.time);
+        q("#bk-done-h").textContent = sent ? "Request sent." : "Request ready.";
+        q(".bk-done-note").textContent = sent
+          ? "It’s on its way to " + EMAIL + ". I’ll confirm this time by email."
+          : "The site could not send it. Open the email and press Send. It goes to " + EMAIL + ".";
+        setStage("done");
+        if (sent) return;
+        var jump = document.createElement("a");
+        jump.href = link;
+        jump.hidden = true;
+        dlg.appendChild(jump);
+        jump.click();
+        jump.remove();
+      });
     });
   }
 
