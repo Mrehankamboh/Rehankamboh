@@ -1,0 +1,9 @@
+{
+  "name": "rehan-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Muhammad Rehan Kamboh portfolio",
+  "scripts": {
+    "google:token": "node scripts/get-google-token.mjs"
+  }
+}

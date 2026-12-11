@@ -99,6 +99,42 @@
 
   function deliver(name, email, note) {
     var when = dayTitle(state.time) + ", " + timeLabel(state.time);
+    return fetch("/api/book", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        note: note || "",
+        startMs: state.time,
+        website: ""
+      })
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { status: res.status, data: data || {} };
+        });
+      })
+      .then(function (result) {
+        if (result.data && result.data.ok) {
+          return {
+            sent: true,
+            meetLink: result.data.meetLink || "",
+            via: "calendar"
+          };
+        }
+        return formSubmitFallback(name, email, note, when).then(function (sent) {
+          return { sent: sent, meetLink: "", via: "email" };
+        });
+      })
+      .catch(function () {
+        return formSubmitFallback(name, email, note, when).then(function (sent) {
+          return { sent: sent, meetLink: "", via: "email" };
+        });
+      });
+  }
+
+  function formSubmitFallback(name, email, note, when) {
     return fetch("https://formsubmit.co/ajax/" + EMAIL, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -192,7 +228,7 @@
       '<div class="bk-hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<p class="bk-err" data-err role="alert" hidden></p>' +
       '<button type="submit" class="btn btn--primary btn--lg bk-submit">Request this time</button>' +
-      '<p class="bk-fine">This sends the request to ' + EMAIL + ".</p>" +
+      '<p class="bk-fine">This books a 30-minute Google Meet and emails both of you.</p>' +
       "</form></section>" +
       '<section class="bk-pane bk-done">' +
       '<span class="bk-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6 9 17l-5-5"></path></svg></span>' +
@@ -408,18 +444,30 @@
       var submitBtn = q(".bk-submit");
       if (submitBtn.disabled) return;
       submitBtn.disabled = true;
-      deliver(name, email, note).then(function (sent) {
+      deliver(name, email, note).then(function (result) {
         submitBtn.disabled = false;
+        var sent = !!(result && result.sent);
+        var meetLink = (result && result.meetLink) || "";
+        var via = (result && result.via) || "email";
         var link = mailto(name, email, note);
         var mailBtn = q("[data-mail]");
-        mailBtn.href = link;
-        mailBtn.hidden = sent;
+        mailBtn.href = meetLink || link;
+        var mailLabel = mailBtn.querySelector(".roll > span");
+        var mailText = meetLink ? "Open Meet link" : "Open email";
+        if (mailLabel) {
+          mailLabel.textContent = mailText;
+          mailLabel.dataset.text = mailText;
+        }
+        mailBtn.hidden = sent && !!meetLink;
         q("[data-done-when]").textContent = dayTitle(state.time) + " · " + timeLabel(state.time);
-        q("#bk-done-h").textContent = sent ? "Request sent." : "Request ready.";
-        q(".bk-done-note").textContent = sent
-          ? "It’s on its way to " + EMAIL + ". I’ll confirm this time by email."
-          : "The site could not send it. Open the email and press Send. It goes to " + EMAIL + ".";
+        q("#bk-done-h").textContent = meetLink ? "You’re booked." : sent ? "Request sent." : "Request ready.";
+        q(".bk-done-note").textContent = meetLink
+          ? "A Google Meet invite is on its way to both of you. Link: " + meetLink
+          : sent
+            ? "It’s on its way to " + EMAIL + ". I’ll confirm this time by email."
+            : "The site could not send it. Open the email and press Send. It goes to " + EMAIL + ".";
         setStage("done");
+        if (sent && via === "calendar") return;
         if (sent) return;
         var jump = document.createElement("a");
         jump.href = link;
